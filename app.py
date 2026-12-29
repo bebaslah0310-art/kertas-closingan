@@ -15,59 +15,65 @@ DIVISI_CONFIG = {
         "subtitle": "LOKET MOBIL",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Loket Motor": {
         "subtitle": "LOKET MOTOR",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Campina": {
         "subtitle": "CAMPINA",
         "grid": (2, 4),  # 8 form per A4
         "sections": [
-            {"judul": "PENJUALAN CAMPINA", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN CAMPINA", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Cafe": {
         "subtitle": "CAFE",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "PENJUALAN CAFE", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "PLAYGROUND", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN CAFE", "type": "summary", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PLAYGROUND", "type": "summary", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Es Krim Pos 7": {
         "subtitle": "ES KRIM POS 7",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "ES KRIM", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "JAJANAN", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "ES KRIM", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "JAJANAN", "type": "summary", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Loker": {
         "subtitle": "LOKER",
         "grid": (2, 4),  # 8 form per A4
         "sections": [
-            {"judul": "SEWA LOKER", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA LOKER", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Ban": {
         "subtitle": "BAN",
-        "grid": (2, 2),  # 4 form per A4 (kotak lega & tulisan jelas)
+        "grid": (2, 2),  # 4 form per A4
         "sections": [
-            {"judul": "SEWA BAN", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA PERAHU", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA TIKAR", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA BAN", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA PERAHU", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA TIKAR", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
             {
-                "judul": "PENJUALAN (BAN ANAK - ROMPI - KACAMATA BIASA - KACAMATA TEMPAT)",
-                "has_qty": True,
-                "rows": ["Cash", "QRIS", "Jumlah"],
+                "judul": "PENJUALAN",
+                "type": "matrix",
+                "rows": [
+                    "Ban Anak",
+                    "Rompi",
+                    "Kacamata Biasa",
+                    "Kacamata Tempat",
+                    "Jumlah",
+                ],
             },
         ],
     },
@@ -75,17 +81,17 @@ DIVISI_CONFIG = {
         "subtitle": "GAZEBO",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "SEWA GAZEBO", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "TAMBAHAN SEWA", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA GAZEBO", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "TAMBAHAN SEWA", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Kantin Belakang": {
         "subtitle": "KANTIN BELAKANG",
         "grid": (2, 3),  # 6 form per A4
         "sections": [
-            {"judul": "PENJUALAN", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA TIKAR", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA KARAOKE", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN", "type": "summary", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA TIKAR", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA KARAOKE", "type": "summary", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
 }
@@ -107,8 +113,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
 
     cur_y = y + h - pad_top
 
-    # Ukuran font menyesuaikan tinggi kotak (lebih besar untuk 4/A4)
-    is_large = h > 300   # 4 per A4 (Ban)
+    is_large = h > 300     # 4 per A4 (Ban)
     is_compact = h < 220  # 8 per A4 (Campina, Loker)
 
     title_sz = 11.5 if is_large else (9.8 if is_compact else 10.5)
@@ -151,15 +156,15 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
 
     units = (total_rows * 1.0) + (total_headers * 0.72) + (total_gaps * 0.42)
     row_h = available_h / max(units, 1)
-    # Batas tinggi baris yang nyaman untuk tulis tangan
-    row_h = min(25.0, max(15.0, row_h))
+    min_row_h = 12.5 if is_large else 15.0
+    row_h = min(25.0, max(min_row_h, row_h))
     sec_h = min(17.0, max(13.0, row_h * 0.76))
     col_hdr_h = min(16.0, max(12.5, row_h * 0.72))
     gap_h = min(10.0, max(5.5, row_h * 0.38))
 
     for idx, sec in enumerate(sections):
         judul = sec["judul"]
-        has_qty = sec["has_qty"]
+        sec_type = sec.get("type", "summary")
         rows = sec["rows"]
 
         # Judul Section
@@ -169,72 +174,109 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         c.rect(inner_x, cur_y - sec_h, inner_w, sec_h, fill=1, stroke=1)
 
         c.setFillColor(colors.black)
-        if len(judul) > 42:
-            sec_font = 6.6 if is_large else 5.8
-        else:
-            sec_font = 8.2 if is_large else 7.4
+        sec_font = 8.2 if is_large else 7.4
         c.setFont("Helvetica-Bold", sec_font)
         c.drawString(inner_x + 4, cur_y - sec_h + (sec_h - (sec_font * 0.72)) / 2, judul)
         cur_y -= sec_h
 
-        # Lebar kolom
-        if has_qty:
-            col_label_w = inner_w * 0.24
-            col_qty_w = inner_w * 0.16
-            col_amt_w = inner_w - col_label_w - col_qty_w
-        else:
-            col_label_w = inner_w * 0.34
-            col_qty_w = 0
-            col_amt_w = inner_w - col_label_w
+        if sec_type == "matrix":
+            # Layout khusus PENJUALAN Ban: Item | Qty | Cash (Rp) | QRIS (Rp)
+            col_item_w = inner_w * 0.34
+            col_qty_w = inner_w * 0.14
+            col_pay_w = (inner_w - col_item_w - col_qty_w) / 2
 
-        # Header Kolom
-        c.setFillColor(colors.HexColor("#F8FAFC"))
-        c.rect(inner_x, cur_y - col_hdr_h, inner_w, col_hdr_h, fill=1, stroke=1)
-        c.setFillColor(colors.black)
-        hdr_font = 7.6 if is_large else 6.9
-        c.setFont("Helvetica-Bold", hdr_font)
-        hdr_y = cur_y - col_hdr_h + (col_hdr_h - (hdr_font * 0.72)) / 2
-        c.drawString(inner_x + 4, hdr_y, "Keterangan")
-        c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
-        if has_qty:
-            c.drawCentredString(inner_x + col_label_w + col_qty_w / 2, hdr_y, "Qty")
-            c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - col_hdr_h)
-            c.drawCentredString(inner_x + col_label_w + col_qty_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
-        else:
-            c.drawCentredString(inner_x + col_label_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
-        cur_y -= col_hdr_h
-
-        # Baris Cash / QRIS / Total / Jumlah
-        for r_name in rows:
-            is_total = r_name.strip().lower() in ("total", "jumlah")
-            c.setFillColor(colors.HexColor("#F3F4F6") if is_total else colors.white)
-            c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
-
+            c.setFillColor(colors.HexColor("#F8FAFC"))
+            c.rect(inner_x, cur_y - col_hdr_h, inner_w, col_hdr_h, fill=1, stroke=1)
             c.setFillColor(colors.black)
-            font_sz = 8.4 if is_large else 7.8
-            c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
-            r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
-            c.drawString(inner_x + 4, r_y, r_name)
+            hdr_font = 7.2 if is_large else 6.6
+            c.setFont("Helvetica-Bold", hdr_font)
+            hdr_y = cur_y - col_hdr_h + (col_hdr_h - (hdr_font * 0.72)) / 2
 
-            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
+            x1 = inner_x + col_item_w
+            x2 = x1 + col_qty_w
+            x3 = x2 + col_pay_w
+
+            c.drawString(inner_x + 4, hdr_y, "Item")
+            c.line(x1, cur_y, x1, cur_y - col_hdr_h)
+            c.drawCentredString(x1 + col_qty_w / 2, hdr_y, "Qty")
+            c.line(x2, cur_y, x2, cur_y - col_hdr_h)
+            c.drawCentredString(x2 + col_pay_w / 2, hdr_y, "Cash (Rp)")
+            c.line(x3, cur_y, x3, cur_y - col_hdr_h)
+            c.drawCentredString(x3 + col_pay_w / 2, hdr_y, "QRIS (Rp)")
+            cur_y -= col_hdr_h
+
+            for r_name in rows:
+                is_total = r_name.strip().lower() in ("total", "jumlah")
+                c.setFillColor(colors.HexColor("#F3F4F6") if is_total else colors.white)
+                c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
+
+                c.setFillColor(colors.black)
+                font_sz = 8.0 if is_large else 7.2
+                c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
+                r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
+                c.drawString(inner_x + 4, r_y, r_name)
+
+                for vx in (x1, x2, x3):
+                    c.line(vx, cur_y, vx, cur_y - row_h)
+
+                cur_y -= row_h
+        else:
+            has_qty = sec.get("has_qty", False)
             if has_qty:
-                c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - row_h)
-                c.setFont("Helvetica-Oblique", 7.0)
-                c.setFillColor(colors.HexColor("#6B7280"))
-                c.drawString(inner_x + col_label_w + col_qty_w + 4, r_y, "Rp")
-                c.setFillColor(colors.black)
+                col_label_w = inner_w * 0.24
+                col_qty_w = inner_w * 0.16
+                col_amt_w = inner_w - col_label_w - col_qty_w
             else:
-                c.setFont("Helvetica-Oblique", 7.0)
-                c.setFillColor(colors.HexColor("#6B7280"))
-                c.drawString(inner_x + col_label_w + 4, r_y, "Rp")
-                c.setFillColor(colors.black)
+                col_label_w = inner_w * 0.34
+                col_qty_w = 0
+                col_amt_w = inner_w - col_label_w
 
-            cur_y -= row_h
+            c.setFillColor(colors.HexColor("#F8FAFC"))
+            c.rect(inner_x, cur_y - col_hdr_h, inner_w, col_hdr_h, fill=1, stroke=1)
+            c.setFillColor(colors.black)
+            hdr_font = 7.6 if is_large else 6.9
+            c.setFont("Helvetica-Bold", hdr_font)
+            hdr_y = cur_y - col_hdr_h + (col_hdr_h - (hdr_font * 0.72)) / 2
+            c.drawString(inner_x + 4, hdr_y, "Keterangan")
+            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
+            if has_qty:
+                c.drawCentredString(inner_x + col_label_w + col_qty_w / 2, hdr_y, "Qty")
+                c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - col_hdr_h)
+                c.drawCentredString(inner_x + col_label_w + col_qty_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
+            else:
+                c.drawCentredString(inner_x + col_label_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
+            cur_y -= col_hdr_h
+
+            for r_name in rows:
+                is_total = r_name.strip().lower() in ("total", "jumlah")
+                c.setFillColor(colors.HexColor("#F3F4F6") if is_total else colors.white)
+                c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
+
+                c.setFillColor(colors.black)
+                font_sz = 8.4 if is_large else 7.8
+                c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
+                r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
+                c.drawString(inner_x + 4, r_y, r_name)
+
+                c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
+                if has_qty:
+                    c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - row_h)
+                    c.setFont("Helvetica-Oblique", 7.0)
+                    c.setFillColor(colors.HexColor("#6B7280"))
+                    c.drawString(inner_x + col_label_w + col_qty_w + 4, r_y, "Rp")
+                    c.setFillColor(colors.black)
+                else:
+                    c.setFont("Helvetica-Oblique", 7.0)
+                    c.setFillColor(colors.HexColor("#6B7280"))
+                    c.drawString(inner_x + col_label_w + 4, r_y, "Rp")
+                    c.setFillColor(colors.black)
+
+                cur_y -= row_h
 
         if idx < len(sections) - 1:
             cur_y -= gap_h
 
-    # TOTAL KESELURUHAN tepat di bawah tabel terakhir
+    # TOTAL KESELURUHAN langsung di bawah tabel terakhir
     cur_y -= gap_before_total
     split_x = inner_x + inner_w * 0.40
     c.setFillColor(colors.HexColor("#CBD5E1"))
@@ -320,8 +362,11 @@ with col_ctrl:
     st.subheader("Rincian Bagian di Form")
     st.caption(f"Grid: **{cols_g} × {rows_g} = {per_page} form per halaman A4**")
     for sec in cfg["sections"]:
-        qty_badge = " + Kolom Qty" if sec["has_qty"] else ""
-        st.markdown(f"- **{sec['judul']}** → `{' - '.join(sec['rows'])}{qty_badge}`")
+        if sec.get("type") == "matrix":
+            st.markdown(f"- **{sec['judul']}** → `{' / '.join(sec['rows'])}` (Qty, Cash, QRIS)")
+        else:
+            qty_badge = " + Kolom Qty" if sec.get("has_qty") else ""
+            st.markdown(f"- **{sec['judul']}** → `{' - '.join(sec['rows'])}{qty_badge}`")
 
     pdf_bytes = generate_pdf_bytes(
         divisi=selected_divisi,
