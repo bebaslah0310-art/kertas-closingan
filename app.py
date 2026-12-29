@@ -148,16 +148,17 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
     has_grand_total = len(sections) > 1
 
     bottom_pad = 9
+    hdr_tot_h = 12 if has_grand_total else 0
     total_box_h = (20 if is_large else 17) if has_grand_total else 0
     gap_before_total = (6 if is_large else 4) if has_grand_total else 0
-    available_h = max(40, cur_y - (y + bottom_pad + total_box_h + gap_before_total))
+    available_h = max(40, cur_y - (y + bottom_pad + hdr_tot_h + total_box_h + gap_before_total))
 
     total_rows = sum(len(s["rows"]) for s in sections)
     total_headers = len(sections) * 2
     total_gaps = max(len(sections) - 1, 0)
 
     units = (total_rows * 1.0) + (total_headers * 0.72) + (total_gaps * 0.36)
-    max_row_h = 26.0 if is_compact else (22.0 if not is_large else 21.0)
+    max_row_h = 26.0 if is_compact else (22.0 if not is_large else 20.0)
     row_h = min(max_row_h, max(8.5, available_h / max(units, 1)))
     sec_h = min(16.5, max(10.0, row_h * 0.76))
     col_hdr_h = min(15.5, max(9.5, row_h * 0.72))
@@ -276,23 +277,47 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         if idx < len(sections) - 1:
             cur_y -= gap_h
 
-    # TOTAL KESELURUHAN hanya untuk divisi dengan >1 tabel (Campina & Loker tidak pakai)
+    # TOTAL KESELURUHAN 3 kolom (Cash | QRIS | Jumlah) untuk divisi >1 tabel
     if has_grand_total:
-        box_y = max(y + bottom_pad, cur_y - gap_before_total - total_box_h)
-        split_x = inner_x + inner_w * 0.40
-        c.setFillColor(colors.HexColor("#CBD5E1"))
+        total_block_h = hdr_tot_h + total_box_h
+        block_y = max(y + bottom_pad, cur_y - gap_before_total - total_block_h)
+        box_y = block_y
+        hdr_y = block_y + total_box_h
+
         c.setStrokeColor(colors.black)
         c.setLineWidth(0.8)
-        c.rect(inner_x, box_y, inner_w, total_box_h, fill=1, stroke=1)
-        c.line(split_x, box_y, split_x, box_y + total_box_h)
 
+        # Header rekap akhir
+        c.setFillColor(colors.HexColor("#CBD5E1"))
+        c.rect(inner_x, hdr_y, inner_w, hdr_tot_h, fill=1, stroke=1)
         c.setFillColor(colors.black)
-        tot_font = 8.2 if is_large else 7.4
-        c.setFont("Helvetica-Bold", tot_font)
-        t_y = box_y + (total_box_h - (tot_font * 0.72)) / 2
-        c.drawString(inner_x + 4, t_y, "TOTAL KESELURUHAN")
-        c.setFont("Helvetica-BoldOblique", 7.2)
-        c.drawString(split_x + 4, t_y, "Rp")
+        c.setFont("Helvetica-Bold", 6.6)
+        c.drawString(inner_x + 4, hdr_y + 3.2, "TOTAL KESELURUHAN")
+
+        w_cash = inner_w * 0.23
+        w_qris = inner_w * 0.23
+        w_jml = inner_w * 0.24
+        x_cash = inner_x + inner_w - w_cash - w_qris - w_jml
+        x_qris = x_cash + w_cash
+        x_jml = x_qris + w_qris
+
+        for vx, lbl, cw in ((x_cash, "Cash", w_cash), (x_qris, "QRIS", w_qris), (x_jml, "Jumlah", w_jml)):
+            c.line(vx, hdr_y, vx, hdr_y + hdr_tot_h)
+            c.drawCentredString(vx + cw / 2, hdr_y + 3.2, lbl)
+
+        # Kotak isian tulis tangan
+        c.setFillColor(colors.HexColor("#F8FAFC"))
+        c.rect(inner_x, box_y, inner_w, total_box_h, fill=1, stroke=1)
+        c.setFillColor(colors.black)
+        c.setFont("Helvetica-Bold", 6.8)
+        c.drawString(inner_x + 4, box_y + (total_box_h - 5.2) / 2, "Rekap Akhir")
+
+        for vx in (x_cash, x_qris, x_jml):
+            c.line(vx, box_y, vx, box_y + total_box_h)
+            c.setFont("Helvetica-Oblique", 6.5)
+            c.setFillColor(colors.HexColor("#6B7280"))
+            c.drawString(vx + 3, box_y + (total_box_h - 5.0) / 2, "Rp")
+            c.setFillColor(colors.black)
 
 
 def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
