@@ -98,8 +98,8 @@ DIVISI_CONFIG = {
 
 
 def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
-    pad_x = 10
-    pad_top = 12
+    pad_x = 9
+    pad_top = 10
     inner_x = x + pad_x
     inner_w = w - (pad_x * 2)
 
@@ -113,54 +113,55 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
 
     cur_y = y + h - pad_top
 
-    is_large = h > 300     # 4 per A4 (Ban)
-    is_compact = h < 220  # 8 per A4 (Campina, Loker)
+    is_large = h > 300      # 4 per A4 (Ban)
+    is_compact = h < 220   # 8 per A4 (Campina, Loker)
 
-    title_sz = 11.5 if is_large else (9.8 if is_compact else 10.5)
-    sub_sz = 9.5 if is_large else (8.2 if is_compact else 8.8)
-    meta_sz = 8.2 if is_large else (7.0 if is_compact else 7.5)
+    title_sz = 11.2 if is_large else (9.6 if is_compact else 10.2)
+    sub_sz = 9.2 if is_large else (8.0 if is_compact else 8.6)
+    meta_sz = 8.0 if is_large else (6.9 if is_compact else 7.4)
 
     # Header tanpa dobel "FORM CLOSING"
     c.setFillColor(colors.black)
     c.setFont("Helvetica-Bold", title_sz)
     c.drawCentredString(x + w / 2, cur_y, "FORM CLOSING")
-    cur_y -= (title_sz + 1.5)
+    cur_y -= (title_sz + 1.2)
 
     subtitle = custom_subtitle.strip() if custom_subtitle else cfg["subtitle"]
     c.setFont("Helvetica-Bold", sub_sz)
     c.setFillColor(colors.HexColor("#1F2937"))
     c.drawCentredString(x + w / 2, cur_y, subtitle.upper())
     c.setFillColor(colors.black)
-    cur_y -= 7.5
+    cur_y -= 6.5
 
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.8)
     c.line(inner_x, cur_y, inner_x + inner_w, cur_y)
-    cur_y -= (13 if is_large else 11)
+    cur_y -= (12 if is_large else 10)
 
     # Tanggal & Petugas
     c.setFont("Helvetica", meta_sz)
-    c.drawString(inner_x, cur_y, "Tanggal: __________________")
-    c.drawRightString(inner_x + inner_w, cur_y, "Petugas: __________________")
-    cur_y -= (10 if is_large else 8)
+    c.drawString(inner_x, cur_y, "Tanggal: _________________")
+    c.drawRightString(inner_x + inner_w, cur_y, "Petugas: _________________")
+    cur_y -= (9 if is_large else 7)
 
     sections = cfg["sections"]
+    has_grand_total = len(sections) > 1
+
+    bottom_pad = 9
+    total_box_h = (20 if is_large else 17) if has_grand_total else 0
+    gap_before_total = (6 if is_large else 4) if has_grand_total else 0
+    available_h = max(40, cur_y - (y + bottom_pad + total_box_h + gap_before_total))
+
     total_rows = sum(len(s["rows"]) for s in sections)
     total_headers = len(sections) * 2
     total_gaps = max(len(sections) - 1, 0)
 
-    bottom_pad = 10
-    total_box_h = 22 if is_large else (18 if is_compact else 20)
-    gap_before_total = 7 if is_large else 5
-    available_h = cur_y - (y + bottom_pad + total_box_h + gap_before_total)
-
-    units = (total_rows * 1.0) + (total_headers * 0.72) + (total_gaps * 0.42)
-    row_h = available_h / max(units, 1)
-    min_row_h = 12.5 if is_large else 15.0
-    row_h = min(25.0, max(min_row_h, row_h))
-    sec_h = min(17.0, max(13.0, row_h * 0.76))
-    col_hdr_h = min(16.0, max(12.5, row_h * 0.72))
-    gap_h = min(10.0, max(5.5, row_h * 0.38))
+    units = (total_rows * 1.0) + (total_headers * 0.72) + (total_gaps * 0.36)
+    max_row_h = 26.0 if is_compact else (22.0 if not is_large else 21.0)
+    row_h = min(max_row_h, max(8.5, available_h / max(units, 1)))
+    sec_h = min(16.5, max(10.0, row_h * 0.76))
+    col_hdr_h = min(15.5, max(9.5, row_h * 0.72))
+    gap_h = min(8.5, max(3.5, row_h * 0.34))
 
     for idx, sec in enumerate(sections):
         judul = sec["judul"]
@@ -174,13 +175,12 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         c.rect(inner_x, cur_y - sec_h, inner_w, sec_h, fill=1, stroke=1)
 
         c.setFillColor(colors.black)
-        sec_font = 8.2 if is_large else 7.4
+        sec_font = 8.0 if is_large else 7.2
         c.setFont("Helvetica-Bold", sec_font)
         c.drawString(inner_x + 4, cur_y - sec_h + (sec_h - (sec_font * 0.72)) / 2, judul)
         cur_y -= sec_h
 
         if sec_type == "matrix":
-            # Layout khusus PENJUALAN Ban: Item | Qty | Cash (Rp) | QRIS (Rp)
             col_item_w = inner_w * 0.34
             col_qty_w = inner_w * 0.14
             col_pay_w = (inner_w - col_item_w - col_qty_w) / 2
@@ -211,7 +211,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
                 c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
 
                 c.setFillColor(colors.black)
-                font_sz = 8.0 if is_large else 7.2
+                font_sz = 7.8 if is_large else 7.1
                 c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
                 r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
                 c.drawString(inner_x + 4, r_y, r_name)
@@ -234,7 +234,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
             c.setFillColor(colors.HexColor("#F8FAFC"))
             c.rect(inner_x, cur_y - col_hdr_h, inner_w, col_hdr_h, fill=1, stroke=1)
             c.setFillColor(colors.black)
-            hdr_font = 7.6 if is_large else 6.9
+            hdr_font = 7.5 if is_large else 6.8
             c.setFont("Helvetica-Bold", hdr_font)
             hdr_y = cur_y - col_hdr_h + (col_hdr_h - (hdr_font * 0.72)) / 2
             c.drawString(inner_x + 4, hdr_y, "Keterangan")
@@ -253,7 +253,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
                 c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
 
                 c.setFillColor(colors.black)
-                font_sz = 8.4 if is_large else 7.8
+                font_sz = 8.2 if is_large else 7.6
                 c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
                 r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
                 c.drawString(inner_x + 4, r_y, r_name)
@@ -261,12 +261,12 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
                 c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
                 if has_qty:
                     c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - row_h)
-                    c.setFont("Helvetica-Oblique", 7.0)
+                    c.setFont("Helvetica-Oblique", 6.8)
                     c.setFillColor(colors.HexColor("#6B7280"))
                     c.drawString(inner_x + col_label_w + col_qty_w + 4, r_y, "Rp")
                     c.setFillColor(colors.black)
                 else:
-                    c.setFont("Helvetica-Oblique", 7.0)
+                    c.setFont("Helvetica-Oblique", 6.8)
                     c.setFillColor(colors.HexColor("#6B7280"))
                     c.drawString(inner_x + col_label_w + 4, r_y, "Rp")
                     c.setFillColor(colors.black)
@@ -276,22 +276,23 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         if idx < len(sections) - 1:
             cur_y -= gap_h
 
-    # TOTAL KESELURUHAN langsung di bawah tabel terakhir
-    cur_y -= gap_before_total
-    split_x = inner_x + inner_w * 0.40
-    c.setFillColor(colors.HexColor("#CBD5E1"))
-    c.setStrokeColor(colors.black)
-    c.setLineWidth(0.8)
-    c.rect(inner_x, cur_y - total_box_h, inner_w, total_box_h, fill=1, stroke=1)
-    c.line(split_x, cur_y, split_x, cur_y - total_box_h)
+    # TOTAL KESELURUHAN hanya untuk divisi dengan >1 tabel (Campina & Loker tidak pakai)
+    if has_grand_total:
+        box_y = max(y + bottom_pad, cur_y - gap_before_total - total_box_h)
+        split_x = inner_x + inner_w * 0.40
+        c.setFillColor(colors.HexColor("#CBD5E1"))
+        c.setStrokeColor(colors.black)
+        c.setLineWidth(0.8)
+        c.rect(inner_x, box_y, inner_w, total_box_h, fill=1, stroke=1)
+        c.line(split_x, box_y, split_x, box_y + total_box_h)
 
-    c.setFillColor(colors.black)
-    tot_font = 8.4 if is_large else 7.6
-    c.setFont("Helvetica-Bold", tot_font)
-    t_y = cur_y - total_box_h + (total_box_h - (tot_font * 0.72)) / 2
-    c.drawString(inner_x + 4, t_y, "TOTAL KESELURUHAN")
-    c.setFont("Helvetica-BoldOblique", 7.4)
-    c.drawString(split_x + 4, t_y, "Rp")
+        c.setFillColor(colors.black)
+        tot_font = 8.2 if is_large else 7.4
+        c.setFont("Helvetica-Bold", tot_font)
+        t_y = box_y + (total_box_h - (tot_font * 0.72)) / 2
+        c.drawString(inner_x + 4, t_y, "TOTAL KESELURUHAN")
+        c.setFont("Helvetica-BoldOblique", 7.2)
+        c.drawString(split_x + 4, t_y, "Rp")
 
 
 def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
@@ -302,8 +303,8 @@ def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
     cols, rows = cfg.get("grid", (2, 3))
     margin_x = 16
     margin_y = 16
-    gap_x = 7
-    gap_y = 7
+    gap_x = 8
+    gap_y = 8
 
     cell_w = (page_w - (2 * margin_x) - (cols - 1) * gap_x) / cols
     cell_h = (page_h - (2 * margin_y) - (rows - 1) * gap_y) / rows
@@ -322,7 +323,6 @@ def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
 
 
 def render_pdf_preview_images(pdf_bytes, max_pages=3, scale=1.5):
-    """Render halaman PDF menjadi PIL Image untuk preview di Streamlit."""
     images = []
     try:
         import pypdfium2 as pdfium
