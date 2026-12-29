@@ -4,104 +4,87 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.pdfgen import canvas
 
-# ==========================================
-# KONFIGURASI HALAMAN
-# ==========================================
 st.set_page_config(
     page_title="Generator Form Closingan - KCW",
     page_icon="🧾",
     layout="wide"
 )
 
-# ==========================================
-# STRUKTUR ITEM PER DIVISI
-# ==========================================
 DIVISI_CONFIG = {
     "Loket Mobil": {
-        "subtitle": "FORM CLOSING LOKET MOBIL",
-        "mode": "loket",
+        "subtitle": "LOKET MOBIL",
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Loket Motor": {
-        "subtitle": "FORM CLOSING LOKET MOTOR",
-        "mode": "loket",
+        "subtitle": "LOKET MOTOR",
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Campina": {
-        "subtitle": "FORM CLOSING CAMPINA",
-        "mode": "qty_cash_qris_jumlah",
+        "subtitle": "CAMPINA",
         "sections": [
-            {"judul": "PENJUALAN CAMPINA", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN CAMPINA", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Cafe": {
-        "subtitle": "FORM CLOSING CAFE",
-        "mode": "cash_qris_jumlah",
+        "subtitle": "CAFE",
         "sections": [
-            {"judul": "PENJUALAN CAFE", "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "PLAYGROUND", "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN CAFE", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "PLAYGROUND", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Es Krim Pos 7": {
-        "subtitle": "FORM CLOSING ES KRIM POS 7",
-        "mode": "qty_cash_qris_jumlah",
+        "subtitle": "ES KRIM POS 7",
         "sections": [
-            {"judul": "ES KRIM", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
-            {"judul": "JAJANAN", "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "ES KRIM", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "JAJANAN", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Loker": {
-        "subtitle": "FORM CLOSING LOKER",
-        "mode": "qty_cash_qris_jumlah",
+        "subtitle": "LOKER",
         "sections": [
-            {"judul": "SEWA LOKER", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA LOKER", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Ban": {
-        "subtitle": "FORM CLOSING BAN",
-        "mode": "ban",
+        "subtitle": "BAN",
         "sections": [
-            {"judul": "SEWA BAN", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA PERAHU", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA TIKAR", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA BAN", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA PERAHU", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA TIKAR", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
             {
                 "judul": "PENJUALAN (BAN ANAK - ROMPI - KACAMATA BIASA - KACAMATA TEMPAT)",
-                "rows": ["Qty", "Cash", "QRIS", "Jumlah"],
+                "has_qty": True,
+                "rows": ["Cash", "QRIS", "Jumlah"],
             },
         ],
     },
     "Gazebo": {
-        "subtitle": "FORM CLOSING GAZEBO",
-        "mode": "qty_cash_qris_jumlah",
+        "subtitle": "GAZEBO",
         "sections": [
-            {"judul": "SEWA GAZEBO", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
-            {"judul": "TAMBAHAN SEWA", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA GAZEBO", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "TAMBAHAN SEWA", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
     "Kantin Belakang": {
-        "subtitle": "FORM CLOSING KANTIN BELAKANG",
-        "mode": "kantin",
+        "subtitle": "KANTIN BELAKANG",
         "sections": [
-            {"judul": "PENJUALAN", "rows": ["Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA TIKAR", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
-            {"judul": "SEWA KARAOKE", "rows": ["Qty", "Cash", "QRIS", "Jumlah"]},
+            {"judul": "PENJUALAN", "has_qty": False, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA TIKAR", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
+            {"judul": "SEWA KARAOKE", "has_qty": True, "rows": ["Cash", "QRIS", "Jumlah"]},
         ],
     },
 }
 
 
-# ==========================================
-# FUNGSI GAMBAR 1 FORM (GRID 6 PER A4)
-# ==========================================
 def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
     pad_x = 8
-    pad_top = 10
+    pad_top = 11
     inner_x = x + pad_x
     inner_w = w - (pad_x * 2)
 
@@ -115,88 +98,114 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
 
     cur_y = y + h - pad_top
 
-    # Header Judul
+    # Header tanpa dobel "FORM CLOSING"
     c.setFillColor(colors.black)
-    c.setFont("Helvetica-Bold", 9.8)
+    c.setFont("Helvetica-Bold", 10.2)
     c.drawCentredString(x + w / 2, cur_y, "FORM CLOSING")
-    cur_y -= 10.5
+    cur_y -= 11
 
     subtitle = custom_subtitle.strip() if custom_subtitle else cfg["subtitle"]
-    c.setFont("Helvetica-Bold", 7.8)
+    c.setFont("Helvetica-Bold", 8.6)
+    c.setFillColor(colors.HexColor("#1F2937"))
     c.drawCentredString(x + w / 2, cur_y, subtitle.upper())
-    cur_y -= 8
+    c.setFillColor(colors.black)
+    cur_y -= 7.5
 
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.8)
     c.line(inner_x, cur_y, inner_x + inner_w, cur_y)
-    cur_y -= 10
+    cur_y -= 12
 
     # Tanggal & Petugas
-    c.setFont("Helvetica", 7.0)
-    c.drawString(inner_x, cur_y, "Tanggal: ___________________")
-    c.drawRightString(inner_x + inner_w, cur_y, "Petugas: ___________________")
+    c.setFont("Helvetica", 7.4)
+    c.drawString(inner_x, cur_y, "Tanggal: _________________")
+    c.drawRightString(inner_x + inner_w, cur_y, "Petugas: _________________")
     cur_y -= 9
-
-    # Hitung tinggi tabel agar muat proporsional
-    footer_h = 18
-    available_h = cur_y - (y + footer_h + 4)
 
     sections = cfg["sections"]
     total_rows = sum(len(s["rows"]) for s in sections)
-    total_headers = len(sections)
+    total_headers = len(sections) * 2  # judul section + header kolom
     total_gaps = max(len(sections) - 1, 0)
 
-    # Estimasi unit tinggi
-    units = (total_rows * 1.0) + (total_headers * 1.15) + (total_gaps * 0.45)
-    row_h = min(13.0, max(8.6, available_h / max(units, 1)))
-    hdr_h = row_h * 1.12
-    gap_h = row_h * 0.42
+    bottom_pad = 10
+    total_box_h = 20
+    gap_before_total = 6
+    available_h = cur_y - (y + bottom_pad + total_box_h + gap_before_total)
+
+    units = (total_rows * 1.0) + (total_headers * 0.72) + (total_gaps * 0.42)
+    row_h = min(23.0, max(10.5, available_h / max(units, 1)))
+    sec_h = min(15.0, row_h * 0.78)
+    col_hdr_h = min(14.5, row_h * 0.74)
+    gap_h = min(8.5, row_h * 0.38)
 
     for idx, sec in enumerate(sections):
         judul = sec["judul"]
+        has_qty = sec["has_qty"]
         rows = sec["rows"]
 
         # Judul Section
         c.setFillColor(colors.HexColor("#E5E7EB"))
         c.setStrokeColor(colors.black)
-        c.setLineWidth(0.55)
-        c.rect(inner_x, cur_y - hdr_h, inner_w, hdr_h, fill=1, stroke=1)
+        c.setLineWidth(0.6)
+        c.rect(inner_x, cur_y - sec_h, inner_w, sec_h, fill=1, stroke=1)
 
         c.setFillColor(colors.black)
-        # Jika judul panjang (seperti Penjualan Ban), kecilkan font sedikit
-        title_font = 6.0 if len(judul) > 38 else 6.9
+        title_font = 5.6 if len(judul) > 42 else 7.2
         c.setFont("Helvetica-Bold", title_font)
-        text_y = cur_y - hdr_h + (hdr_h - (title_font - 1)) / 2
-        c.drawString(inner_x + 3.5, text_y, judul)
-        cur_y -= hdr_h
+        c.drawString(inner_x + 4, cur_y - sec_h + (sec_h - (title_font * 0.72)) / 2, judul)
+        cur_y -= sec_h
 
-        # Kolom: Keterangan (52%) | Isian / Nilai (48%)
-        col1_w = inner_w * 0.52
-        col2_w = inner_w - col1_w
+        # Lebar kolom
+        if has_qty:
+            col_label_w = inner_w * 0.28
+            col_qty_w = inner_w * 0.18
+            col_amt_w = inner_w - col_label_w - col_qty_w
+        else:
+            col_label_w = inner_w * 0.34
+            col_qty_w = 0
+            col_amt_w = inner_w - col_label_w
 
+        # Header Kolom
+        c.setFillColor(colors.HexColor("#F8FAFC"))
+        c.rect(inner_x, cur_y - col_hdr_h, inner_w, col_hdr_h, fill=1, stroke=1)
+        c.setFillColor(colors.black)
+        c.setFont("Helvetica-Bold", 6.8)
+        hdr_y = cur_y - col_hdr_h + (col_hdr_h - 5.0) / 2
+        c.drawString(inner_x + 4, hdr_y, "Keterangan")
+        if has_qty:
+            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
+            c.drawCentredString(inner_x + col_label_w + col_qty_w / 2, hdr_y, "Qty")
+            c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - col_hdr_h)
+            c.drawCentredString(inner_x + col_label_w + col_qty_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
+        else:
+            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
+            c.drawCentredString(inner_x + col_label_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
+        cur_y -= col_hdr_h
+
+        # Baris Cash / QRIS / Total / Jumlah
         for r_name in rows:
             is_total = r_name.strip().lower() in ("total", "jumlah")
             c.setFillColor(colors.HexColor("#F3F4F6") if is_total else colors.white)
             c.rect(inner_x, cur_y - row_h, inner_w, row_h, fill=1, stroke=1)
 
-            c.setLineWidth(0.55)
-            c.line(inner_x + col1_w, cur_y, inner_x + col1_w, cur_y - row_h)
-
             c.setFillColor(colors.black)
-            c.setFont("Helvetica-Bold" if is_total else "Helvetica", 6.8)
-            r_y = cur_y - row_h + (row_h - 5.5) / 2
+            font_sz = 7.6 if row_h >= 15 else 6.8
+            c.setFont("Helvetica-Bold" if is_total else "Helvetica", font_sz)
+            r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
             c.drawString(inner_x + 4, r_y, r_name)
 
-            # Hint kecil di kanan untuk membedakan Qty vs Rp
-            if r_name == "Qty":
-                c.setFont("Helvetica-Oblique", 5.8)
+            if has_qty:
+                c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
+                c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - row_h)
+                c.setFont("Helvetica-Oblique", 6.5)
                 c.setFillColor(colors.HexColor("#6B7280"))
-                c.drawRightString(inner_x + inner_w - 4, r_y, "pcs")
+                c.drawString(inner_x + col_label_w + col_qty_w + 4, r_y, "Rp")
                 c.setFillColor(colors.black)
-            elif r_name in ("Cash", "QRIS", "Total", "Jumlah"):
-                c.setFont("Helvetica-Oblique", 5.8)
+            else:
+                c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
+                c.setFont("Helvetica-Oblique", 6.5)
                 c.setFillColor(colors.HexColor("#6B7280"))
-                c.drawRightString(inner_x + inner_w - 4, r_y, "Rp")
+                c.drawString(inner_x + col_label_w + 4, r_y, "Rp")
                 c.setFillColor(colors.black)
 
             cur_y -= row_h
@@ -204,20 +213,22 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         if idx < len(sections) - 1:
             cur_y -= gap_h
 
-    # Footer: TOTAL KESELURUHAN
-    box_h = 15
-    box_y = y + 5
+    # TOTAL KESELURUHAN tepat di bawah tabel terakhir
+    cur_y -= gap_before_total
+    box_h = min(21.0, max(16.0, row_h * 0.9))
+    split_x = inner_x + inner_w * 0.46
     c.setFillColor(colors.HexColor("#CBD5E1"))
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.8)
-    c.rect(inner_x, box_y, inner_w, box_h, fill=1, stroke=1)
+    c.rect(inner_x, cur_y - box_h, inner_w, box_h, fill=1, stroke=1)
+    c.line(split_x, cur_y, split_x, cur_y - box_h)
 
     c.setFillColor(colors.black)
     c.setFont("Helvetica-Bold", 7.4)
-    c.drawString(inner_x + 4, box_y + 4.4, "TOTAL KESELURUHAN")
-    c.line(inner_x + col1_w, box_y, inner_x + col1_w, box_y + box_h)
-    c.setFont("Helvetica-Oblique", 6.2)
-    c.drawRightString(inner_x + inner_w - 4, box_y + 4.6, "Rp")
+    t_y = cur_y - box_h + (box_h - 5.4) / 2
+    c.drawString(inner_x + 4, t_y, "TOTAL KESELURUHAN")
+    c.setFont("Helvetica-BoldOblique", 7.0)
+    c.drawString(split_x + 4, t_y, "Rp")
 
 
 def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
@@ -248,11 +259,8 @@ def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
     return buffer.getvalue()
 
 
-# ==========================================
-# UI STREAMLIT
-# ==========================================
 st.title("🧾 Generator Form Closingan — Kaum Pandak City Waterpark")
-st.caption("Template otomatis 6 form per halaman A4 sesuai rincian masing-masing divisi")
+st.caption("Template otomatis 6 form per halaman A4 dengan kolom Qty terpisah untuk divisi yang membutuhkan")
 
 col1, col2 = st.columns([1.2, 1])
 
@@ -261,7 +269,7 @@ with col1:
     selected_divisi = st.selectbox("Pilih Divisi", divisi_names)
     cfg = DIVISI_CONFIG[selected_divisi]
 
-    custom_subtitle = st.text_input("Judul / Subjudul Form", value=cfg["subtitle"])
+    custom_subtitle = st.text_input("Nama Divisi di Header", value=cfg["subtitle"])
     jumlah_halaman = st.number_input(
         "Jumlah Lembar A4 (1 lembar = 6 form)",
         min_value=1,
@@ -273,7 +281,8 @@ with col1:
 with col2:
     st.subheader("Rincian Bagian di Form")
     for sec in cfg["sections"]:
-        st.markdown(f"- **{sec['judul']}** → `{' - '.join(sec['rows'])}`")
+        qty_badge = " + Qty" if sec["has_qty"] else ""
+        st.markdown(f"- **{sec['judul']}** → `{' - '.join(sec['rows'])}{qty_badge}`")
 
     pdf_bytes = generate_pdf_bytes(
         divisi=selected_divisi,
