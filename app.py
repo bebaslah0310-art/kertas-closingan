@@ -148,10 +148,11 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
     has_grand_total = len(sections) > 1
 
     bottom_pad = 9
-    hdr_tot_h = 12 if has_grand_total else 0
-    total_box_h = (20 if is_large else 17) if has_grand_total else 0
+    row_tot_h = (19 if is_large else 17) if has_grand_total else 0
+    hdr_tot_h = (12 if is_large else 11) if has_grand_total else 0
+    total_block_h = (hdr_tot_h + row_tot_h * 2) if has_grand_total else 0
     gap_before_total = (6 if is_large else 4) if has_grand_total else 0
-    available_h = max(40, cur_y - (y + bottom_pad + hdr_tot_h + total_box_h + gap_before_total))
+    available_h = max(40, cur_y - (y + bottom_pad + total_block_h + gap_before_total))
 
     total_rows = sum(len(s["rows"]) for s in sections)
     total_headers = len(sections) * 2
@@ -224,11 +225,11 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         else:
             has_qty = sec.get("has_qty", False)
             if has_qty:
-                col_label_w = inner_w * 0.24
-                col_qty_w = inner_w * 0.16
+                col_label_w = inner_w * 0.22
+                col_qty_w = inner_w * 0.14
                 col_amt_w = inner_w - col_label_w - col_qty_w
             else:
-                col_label_w = inner_w * 0.34
+                col_label_w = inner_w * 0.30
                 col_qty_w = 0
                 col_amt_w = inner_w - col_label_w
 
@@ -277,47 +278,49 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         if idx < len(sections) - 1:
             cur_y -= gap_h
 
-    # TOTAL KESELURUHAN 3 kolom (Cash | QRIS | Jumlah) untuk divisi >1 tabel
+    # TOTAL KESELURUHAN 2 baris: (TOTAL CASH | TOTAL QRIS) lalu (JUMLAH KESELURUHAN full-width)
     if has_grand_total:
-        total_block_h = hdr_tot_h + total_box_h
         block_y = max(y + bottom_pad, cur_y - gap_before_total - total_block_h)
-        box_y = block_y
-        hdr_y = block_y + total_box_h
+        y_jml = block_y
+        y_pay = block_y + row_tot_h
+        y_hdr = y_pay + row_tot_h
 
         c.setStrokeColor(colors.black)
         c.setLineWidth(0.8)
 
-        # Header rekap akhir
+        # Header Cash | QRIS
         c.setFillColor(colors.HexColor("#CBD5E1"))
-        c.rect(inner_x, hdr_y, inner_w, hdr_tot_h, fill=1, stroke=1)
+        c.rect(inner_x, y_hdr, inner_w, hdr_tot_h, fill=1, stroke=1)
+        mid_x = inner_x + inner_w / 2
+        c.line(mid_x, y_hdr, mid_x, y_hdr + hdr_tot_h)
+
         c.setFillColor(colors.black)
-        c.setFont("Helvetica-Bold", 6.6)
-        c.drawString(inner_x + 4, hdr_y + 3.2, "TOTAL KESELURUHAN")
+        c.setFont("Helvetica-Bold", 7.0)
+        c.drawCentredString(inner_x + inner_w * 0.25, y_hdr + 3.0, "TOTAL CASH")
+        c.drawCentredString(inner_x + inner_w * 0.75, y_hdr + 3.0, "TOTAL QRIS")
 
-        w_cash = inner_w * 0.23
-        w_qris = inner_w * 0.23
-        w_jml = inner_w * 0.24
-        x_cash = inner_x + inner_w - w_cash - w_qris - w_jml
-        x_qris = x_cash + w_cash
-        x_jml = x_qris + w_qris
+        # Kotak isian Cash & QRIS (masing-masing ~50% lebar -> lega untuk >10jt)
+        c.setFillColor(colors.white)
+        c.rect(inner_x, y_pay, inner_w, row_tot_h, fill=1, stroke=1)
+        c.line(mid_x, y_pay, mid_x, y_pay + row_tot_h)
 
-        for vx, lbl, cw in ((x_cash, "Cash", w_cash), (x_qris, "QRIS", w_qris), (x_jml, "Jumlah", w_jml)):
-            c.line(vx, hdr_y, vx, hdr_y + hdr_tot_h)
-            c.drawCentredString(vx + cw / 2, hdr_y + 3.2, lbl)
+        c.setFont("Helvetica-Oblique", 7.2)
+        c.setFillColor(colors.HexColor("#6B7280"))
+        c.drawString(inner_x + 4, y_pay + (row_tot_h - 5.2) / 2, "Rp")
+        c.drawString(mid_x + 4, y_pay + (row_tot_h - 5.2) / 2, "Rp")
 
-        # Kotak isian tulis tangan
-        c.setFillColor(colors.HexColor("#F8FAFC"))
-        c.rect(inner_x, box_y, inner_w, total_box_h, fill=1, stroke=1)
+        # Baris Jumlah Keseluruhan (full width)
+        c.setFillColor(colors.HexColor("#E2E8F0"))
+        c.rect(inner_x, y_jml, inner_w, row_tot_h, fill=1, stroke=1)
+        split_jml = inner_x + inner_w * 0.42
+        c.line(split_jml, y_jml, split_jml, y_jml + row_tot_h)
+
         c.setFillColor(colors.black)
-        c.setFont("Helvetica-Bold", 6.8)
-        c.drawString(inner_x + 4, box_y + (total_box_h - 5.2) / 2, "Rekap Akhir")
-
-        for vx in (x_cash, x_qris, x_jml):
-            c.line(vx, box_y, vx, box_y + total_box_h)
-            c.setFont("Helvetica-Oblique", 6.5)
-            c.setFillColor(colors.HexColor("#6B7280"))
-            c.drawString(vx + 3, box_y + (total_box_h - 5.0) / 2, "Rp")
-            c.setFillColor(colors.black)
+        c.setFont("Helvetica-Bold", 7.4)
+        c.drawString(inner_x + 4, y_jml + (row_tot_h - 5.4) / 2, "JUMLAH KESELURUHAN")
+        c.setFont("Helvetica-BoldOblique", 7.2)
+        c.setFillColor(colors.HexColor("#475569"))
+        c.drawString(split_jml + 4, y_jml + (row_tot_h - 5.2) / 2, "Rp")
 
 
 def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
