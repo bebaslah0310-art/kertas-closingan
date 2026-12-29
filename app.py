@@ -14,15 +14,15 @@ DIVISI_CONFIG = {
     "Loket Mobil": {
         "subtitle": "LOKET MOBIL",
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Loket Motor": {
         "subtitle": "LOKET MOTOR",
         "sections": [
-            {"judul": "TIKET MASUK TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
-            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": False, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "TIKET MASUK TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
+            {"judul": "KARCIS PARKIR TERPAKAI", "has_qty": True, "rows": ["Cash", "QRIS", "Total"]},
         ],
     },
     "Campina": {
@@ -124,7 +124,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
 
     sections = cfg["sections"]
     total_rows = sum(len(s["rows"]) for s in sections)
-    total_headers = len(sections) * 2  # judul section + header kolom
+    total_headers = len(sections) * 2
     total_gaps = max(len(sections) - 1, 0)
 
     bottom_pad = 10
@@ -155,10 +155,10 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         c.drawString(inner_x + 4, cur_y - sec_h + (sec_h - (title_font * 0.72)) / 2, judul)
         cur_y -= sec_h
 
-        # Lebar kolom
+        # Lebar kolom (Qty terpisah untuk Loket Mobil/Motor & divisi lain yang pakai Qty)
         if has_qty:
-            col_label_w = inner_w * 0.28
-            col_qty_w = inner_w * 0.18
+            col_label_w = inner_w * 0.24
+            col_qty_w = inner_w * 0.16
             col_amt_w = inner_w - col_label_w - col_qty_w
         else:
             col_label_w = inner_w * 0.34
@@ -172,13 +172,12 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
         c.setFont("Helvetica-Bold", 6.8)
         hdr_y = cur_y - col_hdr_h + (col_hdr_h - 5.0) / 2
         c.drawString(inner_x + 4, hdr_y, "Keterangan")
+        c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
         if has_qty:
-            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
             c.drawCentredString(inner_x + col_label_w + col_qty_w / 2, hdr_y, "Qty")
             c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - col_hdr_h)
             c.drawCentredString(inner_x + col_label_w + col_qty_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
         else:
-            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - col_hdr_h)
             c.drawCentredString(inner_x + col_label_w + col_amt_w / 2, hdr_y, "Jumlah (Rp)")
         cur_y -= col_hdr_h
 
@@ -194,15 +193,14 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
             r_y = cur_y - row_h + (row_h - (font_sz * 0.72)) / 2
             c.drawString(inner_x + 4, r_y, r_name)
 
+            c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
             if has_qty:
-                c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
                 c.line(inner_x + col_label_w + col_qty_w, cur_y, inner_x + col_label_w + col_qty_w, cur_y - row_h)
                 c.setFont("Helvetica-Oblique", 6.5)
                 c.setFillColor(colors.HexColor("#6B7280"))
                 c.drawString(inner_x + col_label_w + col_qty_w + 4, r_y, "Rp")
                 c.setFillColor(colors.black)
             else:
-                c.line(inner_x + col_label_w, cur_y, inner_x + col_label_w, cur_y - row_h)
                 c.setFont("Helvetica-Oblique", 6.5)
                 c.setFillColor(colors.HexColor("#6B7280"))
                 c.drawString(inner_x + col_label_w + 4, r_y, "Rp")
@@ -216,7 +214,7 @@ def draw_single_form(c, x, y, w, h, divisi, cfg, custom_subtitle=None):
     # TOTAL KESELURUHAN tepat di bawah tabel terakhir
     cur_y -= gap_before_total
     box_h = min(21.0, max(16.0, row_h * 0.9))
-    split_x = inner_x + inner_w * 0.46
+    split_x = inner_x + inner_w * 0.40
     c.setFillColor(colors.HexColor("#CBD5E1"))
     c.setStrokeColor(colors.black)
     c.setLineWidth(0.8)
@@ -259,12 +257,29 @@ def generate_pdf_bytes(divisi, cfg, jumlah_halaman=1, custom_subtitle=None):
     return buffer.getvalue()
 
 
+def render_pdf_preview_images(pdf_bytes, max_pages=3, scale=1.5):
+    """Render halaman PDF menjadi PIL Image untuk preview di Streamlit."""
+    images = []
+    try:
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(pdf_bytes)
+        num_pages = min(len(pdf), max_pages)
+        for i in range(num_pages):
+            page = pdf[i]
+            bitmap = page.render(scale=scale)
+            pil_img = bitmap.to_pil()
+            images.append((i + 1, pil_img))
+        return images, len(pdf), None
+    except Exception as exc:
+        return [], 0, str(exc)
+
+
 st.title("🧾 Generator Form Closingan — Kaum Pandak City Waterpark")
-st.caption("Template otomatis 6 form per halaman A4 dengan kolom Qty terpisah untuk divisi yang membutuhkan")
+st.caption("Template otomatis 6 form per halaman A4 dengan preview sebelum download")
 
-col1, col2 = st.columns([1.2, 1])
+col_ctrl, col_preview = st.columns([1, 1.35])
 
-with col1:
+with col_ctrl:
     divisi_names = list(DIVISI_CONFIG.keys())
     selected_divisi = st.selectbox("Pilih Divisi", divisi_names)
     cfg = DIVISI_CONFIG[selected_divisi]
@@ -278,10 +293,9 @@ with col1:
         step=1
     )
 
-with col2:
     st.subheader("Rincian Bagian di Form")
     for sec in cfg["sections"]:
-        qty_badge = " + Qty" if sec["has_qty"] else ""
+        qty_badge = " + Kolom Qty" if sec["has_qty"] else ""
         st.markdown(f"- **{sec['judul']}** → `{' - '.join(sec['rows'])}{qty_badge}`")
 
     pdf_bytes = generate_pdf_bytes(
@@ -300,3 +314,17 @@ with col2:
         type="primary",
         use_container_width=True
     )
+
+with col_preview:
+    st.subheader("Preview Sebelum Download")
+    preview_images, total_pages, err = render_pdf_preview_images(pdf_bytes, max_pages=3, scale=1.5)
+
+    if err:
+        st.warning(
+            f"Preview gambar belum bisa dirender ({err}). Pastikan `pypdfium2` dan `pillow` ada di `requirements.txt`."
+        )
+    else:
+        if total_pages > len(preview_images):
+            st.caption(f"Menampilkan {len(preview_images)} dari {total_pages} halaman A4.")
+        for page_num, img in preview_images:
+            st.image(img, caption=f"Halaman {page_num} (A4 - 6 Form)", use_container_width=True)
